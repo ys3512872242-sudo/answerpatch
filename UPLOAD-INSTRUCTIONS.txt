@@ -1,0 +1,25 @@
+答新 AnswerPatch V2｜期末商业化版
+
+上传方法：
+1. 打开 GitHub 仓库 ys3512872242-sudo/answer。
+2. 点击 Add file → Upload files。
+3. 将本 ZIP 解压后的全部文件拖进去，覆盖同名文件。
+4. 点击 Commit changes。
+5. 等待约 1–3 分钟，访问：
+   https://ys3512872242-sudo.github.io/answer/
+
+当前架构：
+- 前端：GitHub Pages
+- 后端：Supabase Edge Function（answerpatch-analyze）
+- 知乎 Access Secret 不会出现在网页代码中
+
+V2 变化：
+- 产品定位升级为跨平台 AI 内容保鲜与更新监测工具
+- 知乎链接仍可直接读取，其他平台通过粘贴正文核验
+- 新增读者验新 / 创作者维护双路径
+- 保鲜库支持每日、每周、每月监测频率演示并本地保存
+- 移除赛事专属文案，保留真实可用的接口链路
+
+注意：
+- “试用完整示例”不消耗知乎 API 额度，可完整演示全部流程。
+- 真实链接与正文核验依赖当前后端额度；若临时提示额度或频率限制，稍后重试即可，无需重新上传文件。

@@ -1,0 +1,2 @@
+/* Small interaction states live here so the core design remains easy to audit. */
+.checker:focus-within{border-color:#c9d9ef}.check-button:disabled{opacity:.65;cursor:wait}

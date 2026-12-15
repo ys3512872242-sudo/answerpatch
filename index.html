@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>答新 AnswerPatch｜AI 内容保鲜与更新监测</title>
+<meta name="description" content="发现内容中正在过期的事实，核对新证据，生成可追溯的最小更新补丁。">
+<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="demo.css?v=9">
+<link rel="stylesheet" href="workflow.css?v=16">
+<link rel="stylesheet" href="onboarding.css?v=16">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#top" aria-label="答新首页">
+<span>答</span>
+<b>答新</b>
+<small>AnswerPatch</small>
+</a>
+<nav class="product-nav" aria-label="产品视图">
+<button class="active" data-view="check">即时验新</button>
+<button data-view="cockpit">我的保鲜库</button>
+</nav>
+<div class="runtime">
+<i>
+</i>
+<span id="runtimeText">正在连接 AI 核验引擎</span>
+</div>
+</header>
+<main id="top">
+<section class="view active" id="checkView">
+<section class="workspace">
+<div class="intro">
+<p class="eyebrow">
+<span>KNOWLEDGE FRESHNESS ENGINE</span>
+<i>ANSWERPATCH V2</i>
+</p>
+<h1>这篇旧内容，<br>
+<em>今天还靠谱吗？</em>
+</h1>
+<p class="subtitle">放入一篇回答、攻略或通知，答新会找出其中可能过期的事实，核对最新资料，并给你一份有来源的更新结论。</p>
+<div class="promise-card">
+<i>✓</i>
+<span>
+<b>不评价观点，只核验会随时间变化的事实</b>
+<small>比如政策、价格、开放时间、产品功能与申请条件</small>
+</span>
+</div>
+<div class="capability-row">
+<span>回答与科普</span>
+<span>攻略与教程</span>
+<span>通知与规则</span>
+</div>
+</div>
+<section class="checker" aria-labelledby="checkerTitle">
+<div class="checker-head">
+<div>
+<span class="mini-label">CHECK CONTENT</span>
+<h2 id="checkerTitle">把内容链接贴在这里</h2>
+</div>
+<button class="ghost-button" id="sampleBtn">试用完整示例</button>
+</div>
+<div class="role-switch" aria-label="使用目标">
+<button class="active" data-role="reader"><b>我是读者 · 判断还能不能信</b><span>核验一篇收藏或搜索到的旧内容</span></button>
+<button data-role="creator"><b>我是创作者 · 维护旧内容</b><span>生成最小更新补丁并加入持续监测</span></button>
+</div>
+<div class="mode compact-mode" role="tablist">
+<button class="active" data-mode="url">内容链接</button>
+<button data-mode="text">粘贴任意平台正文</button>
+</div>
+<textarea id="answerInput" class="url-first" placeholder="https://www.zhihu.com/question/.../answer/...">
+</textarea>
+<div class="input-meta">
+<span id="inputHint">链接直读已适配知乎；其他平台可切换为粘贴正文</span>
+<span id="charCount">0 字</span>
+</div>
+<p class="error" id="inputError" aria-live="polite">
+</p>
+<button class="check-button" id="checkBtn">
+<span id="checkBtnText">帮我验一下</span>
+<i>
+</i>
+</button>
+<div class="engine-note">
+<span>识别时效信息</span>
+<span>检索最新资料</span>
+<span>每个判断都有来源</span>
+</div>
+</section>
+</section>
+<section class="trust-strip" aria-label="技术链路">
+<div>
+<b>01</b>
+<span>
+<strong>识别</strong>
+<small>只提取可变化、可验证的事实</small>
+</span>
+</div>
+<div>
+<b>02</b>
+<span>
+<strong>检索</strong>
+<small>平台内容与权威资料并行召回</small>
+</span>
+</div>
+<div>
+<b>03</b>
+<span>
+<strong>裁决</strong>
+<small>深度模型依据证据判断状态</small>
+</span>
+</div>
+<div>
+<b>04</b>
+<span>
+<strong>维护</strong>
+<small>作者确认补丁并留下知识版本</small>
+</span>
+</div>
+</section>
+</section>
+<section class="view cockpit-view" id="cockpitView">
+<div class="cockpit-shell">
+<section class="connect-panel" id="connectPanel">
+<div class="connect-icon">知</div>
+<p class="mini-label">FIRST, CONNECT YOUR CONTENT</p>
+<h1>把重要内容放进保鲜库</h1>
+<p>添加一篇你发布或收藏的内容，答新会持续检查其中会变化的事实；只有发现重要变化时才提醒你处理。</p>
+<div class="connect-steps"><span><b>01</b>添加内容</span><span><b>02</b>选择监测频率</span><span><b>03</b>接收变化提醒</span></div>
+<span class="connection-badge"><i></i>持续监测演示已开启</span>
+<small>当前支持知乎链接直读与任意平台正文粘贴；不会修改原文，所有更新均由用户确认。</small>
+</section>
+<div id="libraryDashboard" class="library-locked">
+<header class="cockpit-hero">
+<div>
+<p class="mini-label">MY FRESHNESS LIBRARY</p>
+<h1>我的保鲜库</h1>
+<p>不是收藏夹：这里持续观察事实变化，并把需要你决定的事情排成队列。</p>
+</div>
+<div class="cockpit-actions">
+<button class="ghost-button" id="runMonitor">运行今日监测</button>
+<button class="primary-small" id="cockpitCheck">添加内容</button>
+</div>
+</header>
+<div class="monitor-status" id="monitorStatus">
+<span>
+<i>
+</i>自动监测已开启</span>
+<b id="nextCheck">下一次检查：明天 09:00</b>
+<label class="frequency-control">监测频率
+<select id="monitorFrequency" aria-label="监测频率">
+<option value="daily">每天</option>
+<option value="weekly">每周</option>
+<option value="monthly">每月</option>
+</select>
+</label>
+<small>最近检查：今天 22:46 · 共比对 11 个新来源</small>
+</div>
+<div class="metric-grid">
+<article class="metric hero-metric">
+<span>保鲜库整体新鲜度</span>
+<strong id="libraryScore">82<small>/100</small>
+</strong>
+<p>3 篇内容，8 条可追踪事实</p>
+<i style="--value:82%">
+</i>
+</article>
+<article class="metric">
+<span>持续观察</span>
+<strong id="savedCount">3</strong>
+<p>篇内容</p>
+</article>
+<article class="metric danger">
+<span>等待我处理</span>
+<strong id="pendingCount">2</strong>
+<p>条变化事件</p>
+</article>
+<article class="metric">
+<span>本周新增证据</span>
+<strong id="sourceCount">11</strong>
+<p>平台与权威站点</p>
+</article>
+</div>
+<section class="radar-panel">
+<div class="panel-head">
+<div>
+<span class="mini-label">CHANGE RADAR</span>
+<h2>变化雷达</h2>
+</div>
+<span class="sort-pill">只呈现有影响的变化</span>
+</div>
+<div class="radar-flow">
+<article class="radar-event high">
+<span>官方规则更新</span>
+<b>深圳口岸开放时段发生变化</b>
+<small>命中 1 篇攻略中的 1 条陈述 · 高可信</small>
+</article>
+<article class="radar-event">
+<span>平台信息出现更新</span>
+<b>赴港漫游资费出现新的适用条件</b>
+<small>命中 1 篇内容中的 1 条陈述 · 待复核</small>
+</article>
+<article class="radar-event quiet">
+<span>无关键变化</span>
+<b>作品集制作教程保持稳定</b>
+<small>已扫描 4 个来源，无需打扰你</small>
+</article>
+</div>
+</section>
+<div class="cockpit-grid">
+<section class="queue-panel">
+<div class="panel-head">
+<div>
+<span class="mini-label">DECISION QUEUE</span>
+<h2>等待我的决定</h2>
+</div>
+<span class="sort-pill">按影响排序</span>
+</div>
+<button class="queue-item urgent" data-review="travel">
+<span class="risk-dot">
+</span>
+<span class="queue-copy">
+<b>第一次去香港，需要提前准备什么？</b>
+<small>2 条已变化 · 已生成可审核补丁</small>
+</span>
+<span class="priority">现在处理</span>
+</button>
+<button class="queue-item" data-review="transit">
+<span class="risk-dot amber">
+</span>
+<span class="queue-copy">
+<b>深圳周末公共交通出行指南</b>
+<small>2 条需要确认 · 证据仍有冲突</small>
+</span>
+<span class="priority amber">查看证据</span>
+</button>
+<button class="queue-item">
+<span class="risk-dot green">
+</span>
+<span class="queue-copy">
+<b>大学生如何开始做个人作品集？</b>
+<small>主要为经验观点 · 暂无关键变化</small>
+</span>
+<span class="priority green">稳定</span>
+</button>
+</section>
+<aside class="activity-panel">
+<div class="panel-head">
+<div>
+<span class="mini-label">VERSION LEDGER</span>
+<h2>保鲜档案</h2>
+</div>
+</div>
+<div class="timeline" id="versionTimeline">
+<article>
+<i>
+</i>
+<time>今天 22:46</time>
+<b>发现 2 条事实变化</b>
+<p>等待作者确认</p>
+</article>
+<article>
+<i>
+</i>
+<time>2026.11.18</time>
+<b>完成一次人工复核</b>
+<p>保留原观点，追加更新说明</p>
+</article>
+<article>
+<i>
+</i>
+<time>2026.09.02</time>
+<b>内容进入保鲜库</b>
+<p>建立首个陈述指纹</p>
+</article>
+</div>
+</aside>
+</div>
+<section class="review-workspace hidden" id="reviewWorkspace">
+<div class="review-top">
+<div>
+<span class="mini-label">PATCH REVIEW</span>
+<h2>审核这次更新</h2>
+<p>系统只提出事实层的最小改动，你决定是否采用。</p>
+</div>
+<button class="close-review" id="closeReview" aria-label="关闭">×</button>
+</div>
+<div class="review-grid">
+<article class="review-column old">
+<span>原内容中的陈述</span>
+<blockquote>“所有口岸都支持 24 小时通关，现场过去就行。”</blockquote>
+<small>发布于 2023 年 · 陈述指纹 #HK-02</small>
+</article>
+<article class="review-column evidence">
+<span>触发变化的新证据</span>
+<b>深圳各口岸开放时段并不相同</b>
+<p>来源：深圳市人民政府口岸办公室</p>
+<small>2026.12.01 · 官方来源 · 高可信</small>
+</article>
+<article class="review-column patch">
+<span>建议更新补丁</span>
+<p>深圳各口岸开放时间不同，且可能随节假日调整，建议出发当天查询官方通关时间。</p>
+<button id="editPatch">编辑补丁</button>
+</article>
+</div>
+<div class="review-actions">
+<button class="reject" id="ignorePatch">忽略这次变化</button>
+<button class="hold" id="holdPatch">稍后确认</button>
+<button class="approve" id="approvePatch">采纳并记录版本</button>
+</div>
+</section>
+</div>
+</section>
+</div>
+<section class="scan hidden" id="scan" aria-live="polite">
+<div class="scan-orbit">
+<span>答</span>
+<i>
+</i>
+<i>
+</i>
+</div>
+<p class="mini-label">EVIDENCE PIPELINE RUNNING</p>
+<h2>正在构建证据链</h2>
+<p id="scanText">读取内容并排除观点与个人经历</p>
+<div class="scan-track">
+<i id="scanProgress">
+</i>
+</div>
+<div class="scan-steps">
+<span class="active">陈述指纹</span>
+<span>平台检索</span>
+<span>全网检索</span>
+<span>证据裁决</span>
+</div>
+</section>
+<section class="result hidden" id="result">
+<header class="result-head">
+<div>
+<p class="mini-label">KNOWLEDGE FRESHNESS REPORT</p>
+<h2 id="resultTitle">时效核验报告</h2>
+<p id="resultSummary">
+</p>
+</div>
+<div class="result-actions">
+<button class="ghost-button" id="saveReport">关注后续变化</button>
+<button class="new-check" id="newCheck">检查另一篇</button>
+</div>
+</header>
+<div class="result-context" id="resultContext">
+<i>读者模式</i>
+<span>这份报告回答的是：这篇旧内容今天还能不能作为决策依据？</span>
+</div>
+<div class="report-metrics">
+<div>
+<span>知识新鲜度</span>
+<strong id="freshScore">—</strong>
+</div>
+<div>
+<span>核验陈述</span>
+<strong id="claimCount">—</strong>
+</div>
+<div>
+<span>引用证据</span>
+<strong id="evidenceCount">—</strong>
+</div>
+<div>
+<span>当前判断</span>
+<strong id="priorityValue">—</strong>
+</div>
+</div>
+<div class="result-layout">
+<div>
+<div class="ledger-head">
+<span>陈述与证据账本</span>
+<small>每个判断都可以回到原始来源</small>
+</div>
+<div class="claim-list" id="claimList">
+</div>
+</div>
+<aside class="side-stack">
+<section class="patch-card">
+<div class="patch-label">
+<span>✦</span>
+<b id="patchHeading">给读者的最新结论</b>
+</div>
+<blockquote id="patchText">
+</blockquote>
+<button id="copyPatch">复制核验结论</button>
+<p id="patchFootnote">先看证据，再决定是否采信旧内容。</p>
+</section>
+<section class="method-card">
+<span class="mini-label">WHY TRUST THIS</span>
+<h3>不是让模型凭印象改答案</h3>
+<ul>
+<li>抽取与判断分为两个阶段</li>
+<li>平台信息与官方资料交叉检索</li>
+<li>证据不足时必须标记“需要确认”</li>
+<li>观点与个人经历不会被判定为过期</li>
+</ul>
+</section>
+</aside>
+</div>
+</section>
+</main>
+<footer>
+<b>答新 AnswerPatch</b>
+<span>读者验新，创作者保鲜，让好内容经得起时间。</span>
+<span>不重写好内容，只更新已经变化的事实。</span>
+</footer>
+<div class="toast" id="toast">
+</div>
+<script src="app.js?v=16">
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.promise-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding: 14px 16px;
+  border: 1px solid #d9e8fb;
+  background: rgba(255, 255, 255, .82);
+  border-radius: 13px;
+  max-width: 560px;
+}
+.promise-card > i {
+  font-style: normal;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f3ff;
+  color: var(--blue);
+  font-weight: 900;
+}
+.promise-card b, .promise-card small { display: block; }
+.promise-card b { font-size: 12px; }
+.promise-card small { margin-top: 4px; color: #78869a; font-size: 9px; }
+.compact-mode { margin-top: 24px; }
+.url-first { min-height: 106px; font-size: 15px; padding-top: 22px; }
+.connect-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 15px;
+  margin-bottom: 18px;
+  padding: 17px 19px;
+  border: 1px solid #d3e1f3;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #fff, #f2f7ff);
+}
+.connect-icon {
+  grid-row: 1 / 5;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 900;
+}
+.connect-panel h1 { font-size: 18px; margin: 4px 0; }
+.connect-panel > p:not(.mini-label) { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.connect-panel .mini-label { grid-column: 2; }
+.connection-badge { grid-column: 3; grid-row: 1 / 4; display: flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid #cce8da; border-radius: 99px; background: #f5fbf8; color: var(--green); font-size: 10px; font-weight: 800; }
+.connection-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(20,132,91,.1); }
+.connect-panel > small { grid-column: 2 / 4; margin-top: 8px; color: #8a95a5; font-size: 9px; }
+.connect-steps { grid-column: 2; display: flex; gap: 12px; margin-top: 8px; color: #5f7086; font-size: 9px; }
+.connect-steps b { color: var(--blue); margin-right: 4px; }
+.connect-panel.connected { border-color: #cce8da; background: #f5fbf8; }
+.connect-panel.connected .connect-icon { background: var(--green); }
+@media (max-width: 600px) {
+  .promise-card { text-align: left; }
+  .connect-panel { grid-template-columns: auto 1fr; }
+  .connection-badge { grid-column: 1 / -1; grid-row: auto; width: max-content; margin-top: 12px; }
+  .connect-panel > small, .connect-steps { grid-column: 1 / -1; }
+  .connect-steps { flex-wrap: wrap; }
+}
