@@ -4,8 +4,9 @@
 </style>
 <style>
 html{scroll-behavior:smooth}header{position:sticky;top:0;background:#f6f7f0e8;backdrop-filter:blur(18px);z-index:3}main{max-width:1040px}#hero{position:relative}.eyebrow{color:#147653;font-weight:750;letter-spacing:.16em;font-size:12px}.hero-copy{max-width:700px;margin:12px auto 0}.hero-note{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #dce4da;border-radius:99px;padding:7px 13px;margin-top:18px}.dot{width:8px;height:8px;background:#39a873;border-radius:50%;box-shadow:0 0 0 5px #dff5e7}.journey,.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.journey article,.scenes article{margin:0}.step-no{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#dff8b9;font-weight:800}.journey h3{margin-top:18px}.journey p,.scenes p{margin:4px 0}.scenes article{transition:.25s}.scenes article:hover{transform:translateY(-5px);box-shadow:0 16px 34px #21462e12}.scene-icon{font-size:28px}.section-head{text-align:center;margin:56px 0 20px}.section-head p{max-width:650px;margin:8px auto}.mode{display:flex;gap:6px;background:#f0f3ed;border-radius:14px;padding:5px;width:max-content;margin:16px 0 4px}.mode button.active{background:#fff;box-shadow:0 4px 12px #173f2f12}.promise{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;background:#163f34;color:white;border:none}.promise p,.promise small{color:#c9d9d2}.promise .mini{background:#245447;border:1px solid #3b6b5d;border-radius:20px;padding:22px}.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.status-grid div{background:#f1f5ee;border-radius:18px;padding:16px}.status-grid strong{display:block;font-size:26px}.floaty{animation:float 5s infinite ease-in-out}@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}@media(max-width:720px){.journey,.scenes,.promise{grid-template-columns:1fr}}@media(max-width:620px){.journey{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.journey article{min-width:82%;scroll-snap-align:start}.scenes{grid-template-columns:1fr}.section-head{margin-top:36px}.status-grid{grid-template-columns:1fr}.hero-note{font-size:12px}}
+.do-one{background:#edfadf;border:1px solid #cce9ae;border-radius:18px;padding:14px 16px;margin:14px 0}.do-one strong{display:block;font-size:17px}.micro-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.micro-steps span{font-size:12px;background:#fff;border-radius:20px;padding:5px 9px}.report-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.report-steps span{background:#edf3ea;border-radius:14px;padding:10px;font-size:13px}.guide-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.guide-choice button{border:1px solid #d7e4d7;border-radius:16px;padding:18px;text-align:left;background:#fff}.guide-choice button:hover{background:#effbdf}.guide-choice b{display:block;font-size:16px}.guide-demo{width:100%;margin-top:8px}@media(max-width:620px){.report-steps,.guide-choice{grid-template-columns:1fr}}
 </style>
-<header><button id="brand"><i>↻</i>答新</button><nav><button id="home" class="on">开始核验</button><button id="lib">我的保鲜库 <span id="count"></span></button></nav></header>
+<header><button id="brand"><i>↻</i>答新</button><nav><button id="help">怎么用？</button><button id="home" class="on">开始核验</button><button id="lib">我的保鲜库 <span id="count"></span></button></nav></header>
 <main>
 <section id="check"><div id="hero">
 <div class="eyebrow">CONTENT FRESHNESS CHECK</div>
@@ -20,13 +21,14 @@ html{scroll-behavior:smooth}header{position:sticky;top:0;background:#f6f7f0e8;ba
 <article><span class="step-no">3</span><h3>持续保鲜</h3><p>保存进保鲜库，设定复查周期，到期回来一键重新核验。</p></article>
 </div>
 
-<article id="editor"><div class="eyebrow">现在检查一篇内容</div>
+<article id="editor"><div class="eyebrow">现在开始 · 第一步</div>
+<div class="do-one"><strong>你现在只需要做一件事：把想检查的内容粘贴到下面。</strong><div class="micro-steps"><span>① 复制原文或链接</span><span>② 粘贴到输入框</span><span>③ 点击开始核验</span></div></div>
 <div class="mode"><button id="textMode" class="active">粘贴正文</button><button id="urlMode">知乎链接</button></div>
 <div class="row"><span class="pill" id="kind">适合攻略、通知、教程</span><small id="len"></small></div>
 <textarea id="body" aria-label="待核验内容" placeholder="例如：深圳大学粤海校区的访客预约时间为每天 8:00–20:00……&#10;&#10;正文至少 30 字，地点、机构和时间写得越清楚，核验越准确。" maxlength="12000"></textarea>
 <div id="context" hidden><input id="subject" placeholder="补充具体名称，例如：深圳大学粤海校区" aria-label="补充主体"></div>
 <p id="err" role="alert"></p><div class="row bar"><small>仅提交公开内容 · 约需 30–90 秒</small><button class="primary" id="go">开始核验　↗</button></div></article>
-<div class="row" id="examples"><small>还不确定会得到什么？先看模拟报告</small><button>出行攻略</button><button>校园通知</button><button>软件教程</button></div><p><label><input style="width:auto" type="checkbox" id="opt"> 允许匿名统计使用情况（可选，不含正文）</label></p>
+<div class="row" id="examples"><small>不想马上粘贴？点击任意案例，直接看一份完整报告（不消耗额度）</small><button>出行攻略示例</button><button>校园通知示例</button><button>软件教程示例</button></div><p><label><input style="width:auto" type="checkbox" id="opt"> 允许匿名统计使用情况（可选，不含正文）</label></p>
 
 <div class="section-head"><div class="eyebrow">适合这些内容</div><h2>你不是在“问 AI”，而是在给旧信息做体检</h2><p>答新不会泛泛聊天，它只围绕原文里的时间、价格、规则、开放状态和产品功能进行核验。</p></div>
 <div class="scenes">
@@ -40,6 +42,7 @@ html{scroll-behavior:smooth}header{position:sticky;top:0;background:#f6f7f0e8;ba
 <section id="report" hidden></section><section id="library" hidden></section>
 </main><footer><span>答新 AnswerPatch　·　公开测试版</span><button id="privacy">使用与隐私说明</button></footer>
 <dialog id="info"><h2>使用与隐私说明</h2><p>提交后，正文或链接及补充信息经 Supabase 转发至核验服务，并使用知乎及全网检索。请勿提交隐私或未公开资料。服务商可能保留请求日志。AI 会出错，重要事项请以原始公告为准。</p><p>主动保存的内容和报告仅在此浏览器保存，移除或清理站点数据后无法恢复。复查由你手动发起，没有后台推送。</p><p>可选统计使用随机浏览器编号记录渠道、操作、耗时和结果状态，不附正文。主动提交的评价和留言另存于 Supabase，请勿填写联系方式。</p><label><input type="checkbox" style="width:auto" id="agree"> 允许匿名使用统计</label><p><button class="primary" onclick="this.closest('dialog').close()">完成</button></p></dialog>
+<dialog id="guide"><div class="eyebrow">30 秒看懂答新</div><h2>它不是聊天框，而是一台“旧信息体检仪”。</h2><p>选一个最像你的使用场景，答新会带你走到正确入口。</p><div class="guide-choice"><button data-path="reader"><b>我是读者</b><small>我收藏了一篇旧攻略，想知道今天还能不能照着做。</small></button><button data-path="author"><b>我是作者</b><small>我发布过教程或经验，想找出应该更新的几句话。</small></button></div><button class="primary guide-demo" id="guideDemo">先看一份完整示例报告</button><p style="text-align:center"><button id="guideClose">我知道了，自己粘贴内容</button></p></dialog>
 <div id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id), db='https://pqlgjyohaoskvloxyulr.supabase.co', key='sb_publishable_Vbx-tZABlDamXFB8clQ6AA_Ph_IIG1p'
@@ -53,6 +56,11 @@ return fetch(db+'/rest/v1/ap3_events',{method:'POST',headers:{apikey:key,'Conten
 $('opt').checked=$('agree').checked=consent
 $('opt').onchange=$('agree').onchange=e=>{consent=$('opt').checked=$('agree').checked=e.target.checked;try{localStorage.ap3ok=consent?'yes':'no';if(consent)localStorage.ap3uid=visitor;else localStorage.removeItem('ap3uid')}catch{}log('visit')}
 $('privacy').onclick=()=>$('info').showModal()
+$('help').onclick=()=>$('guide').showModal()
+$('guideClose').onclick=()=>{try{localStorage.ap3guide='yes'}catch{};$('guide').close();setTimeout(()=>{$('editor').scrollIntoView({behavior:'smooth',block:'center'});field.focus()},150)}
+$('guide').onclick=e=>{let path=e.target.closest('[data-path]')?.dataset.path;if(!path)return;try{localStorage.ap3guide='yes'}catch{};$('guide').close();setMode('text');field.placeholder=path==='reader'?'复制你收藏的攻略、通知或教程正文，粘贴到这里。请保留地点、时间和机构名称。':'复制你自己发布过的内容，粘贴到这里。答新只会建议更新事实，不会改动你的观点。';setTimeout(()=>{$('editor').scrollIntoView({behavior:'smooth',block:'center'});field.focus()},150)}
+$('guideDemo').onclick=()=>{try{localStorage.ap3guide='yes'}catch{};$('guide').close();document.querySelector('#examples button').click()}
+try{if(localStorage.ap3guide!=='yes')setTimeout(()=>$('guide').showModal(),350)}catch{}
 log('visit')
 function toast(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2600)}
 function show(id){for(let el of document.querySelectorAll('main>section'))el.hidden=el.id!==id
@@ -79,7 +87,7 @@ function render(r){
 current=r;const cs=r.claims,old=records.find(x=>x.id===r.id),prev=old?.time!==r.time?old:r.previous
 let unsure=cs.some(c=>verdict(c)==='待确认')
 $('report').innerHTML=`<button id="back">← 返回输入</button> <span class="pill">${r.demo?'模拟案例 · 虚构资料，未联网':new Date(r.time).toLocaleString('zh-CN')}</span>
-<h2>${esc(r.title||'内容保鲜报告')}</h2><p>${cs.length?'共 '+cs.length+' 条 · '+cs.filter(c=>verdict(c)==='可能已变').length+' 条可能已变 · '+cs.filter(c=>verdict(c)==='待确认').length+' 条待确认':'未提取到可核验事实，不代表全文正确。'}</p>
+<h2>${esc(r.title||'内容保鲜报告')}</h2><div class="report-steps"><span><b>1　发现变化</b><br>先看哪些原句可能过期</span><span><b>2　核对证据</b><br>打开来源确认适用范围</span><span><b>3　保存复查</b><br>加入保鲜库并设置周期</span></div><p>${cs.length?'共 '+cs.length+' 条 · '+cs.filter(c=>verdict(c)==='可能已变').length+' 条可能已变 · '+cs.filter(c=>verdict(c)==='待确认').length+' 条待确认':'未提取到可核验事实，不代表全文正确。'}</p>
 <details><summary>查看提交原文</summary><pre>${esc(r.input)}</pre></details>
 ${prev?`<details open><summary>与上次对照 · ${new Date(prev.time).toLocaleString('zh-CN')}</summary>${prev.claims.map(c=>{let match=cs.find(x=>x.quote===c.quote);return '<p>'+esc(c.quote)+'　'+verdict(c)+' → '+(match?verdict(match):'本次未匹配，请人工对照')+'</p>'}).join('')}<pre>${esc(prev.draft||prev.patch)}</pre></details>`:''}
 ${cs.map(c=>`<article><b class="${verdict(c)==='待确认'?'uncertain':c.status==='changed'?'changed':'valid'}">${verdict(c)}</b><blockquote>“${esc(c.quote)}”</blockquote><p>${esc(c.reason)}</p>${r.demo?'<small>模拟依据：示例修订公告</small>':(c.evidence||[]).filter(e=>safe(e.url)).map(e=>`<a target="_blank" rel="noopener noreferrer" href="${esc(safe(e.url))}">${esc(e.title||new URL(e.url).hostname)} ↗　${date(e.editedAt)}</a>`).join('')||'<small>无可打开的来源，请另行核实。</small>'}</article>`).join('')}
